@@ -65,7 +65,16 @@ Returns Post JSON objects that contains the tags which matches the search string
 //Need to be specified, when we have implemented our search.
 
 ## api/v1.0.0/Favorites
+Our database contains a table that combines search_users and posts.
+The Favorites table represents the relation between users and their favorit posts.
+
+A Tag objekt contains these attributes:
+- SearchUserId
+- PostId
+
 ### api/v1.0.0/Favorites/search_user_id
+Searching posts by a search user id. 
+Returns Post JSON objects that a search user has marked as their favorit.
 
 ## api/v1.0.0/Users
 ### api/v1.0.0/Users/id
