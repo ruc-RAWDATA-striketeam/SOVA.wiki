@@ -2,6 +2,7 @@
 
 ## api/v1.0.0/posts
 ### api/v1.0.0/posts/id
+### api/v1.0.0/posts/tag
 ### api/v1.0.0/posts?search
 
 ## api/v1.0.0/tags
