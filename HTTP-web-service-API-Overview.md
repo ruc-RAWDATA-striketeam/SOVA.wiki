@@ -8,8 +8,23 @@ This page will contain an overview of our initial thoughts on the API structure 
 
 ## api/v1.0.0/Posts
 Our database contains Post objekts, that can be requested in serveral ways.
-A Post have to subcatagories
+
 A Post objekt contains these attributes:
+- Id
+- CreationDate
+- Score
+- Body
+- CloseDate
+- Title
+- OwnerUserId
+- Favorites
+- TagPosts
+
+A Post have to subcategories, both subcategories contains additional attributes.
+- Answers 
+ - 
+- Questions
+
 
 
 ### api/v1.0.0/Posts/id
