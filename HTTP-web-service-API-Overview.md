@@ -1,6 +1,7 @@
 # HTTP web service API Overview
 
 ## api/v1.0.0/posts
+Our database contains post elements, that can be requested in serveral ways.
 ### api/v1.0.0/posts/id
 ### api/v1.0.0/posts/tag
 ### api/v1.0.0/posts?search
