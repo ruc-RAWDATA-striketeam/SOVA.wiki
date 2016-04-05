@@ -8,6 +8,7 @@ This page will contain an overview of our initial thoughts on the API structure 
 
 ## api/v1.0.0/Posts
 Our database contains Post objekts, that can be requested in serveral ways.
+The Post objekt represents a StackOverflow post.
 
 A Post objekt contains these attributes:
 - Id
@@ -30,12 +31,30 @@ A Post have to subcategories, both subcategories contains additional attributes.
 
 ### api/v1.0.0/Posts/id
 Searching posts by their id's. 
-Returns JSON objects containing all attributes 
+Returns a JSON object with the id, that contains all attributes of the post.
+
 ### api/v1.0.0/Posts/tag
+Searching posts by tag's. 
+Returns JSON objects with the tag, that contains all attributes of the post.
+
 ### api/v1.0.0/Posts?search
+Searching posts by a search string. 
+Returns JSON objects with words from the search string in its body, that contains all attributes of the post.
+//Need to be specified, when we have implemented our search.
+
 ### api/v1.0.0/Posts?userid
+Searching posts by a userid.
+userid referes to the id of a stackoverflow user.
+Returns JSON objects that has been created by the userid, that contains all attributes of the post.
 
 ## api/v1.0.0/Tags
+Our database contains Tag objekts, that can be requested in serveral ways.
+The Tag objekt represents a StackOverflow tag, that can be attached to a Post.
+
+A Tag objekt contains these attributes:
+- Id
+- Tag
+
 ### api/v1.0.0/Tags/id
 ### api/v1.0.0/Tags?search
 
