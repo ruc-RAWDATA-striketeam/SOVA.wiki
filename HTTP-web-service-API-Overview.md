@@ -7,11 +7,17 @@ This page will contain an overview of our initial thoughts on the API structure 
 * Figure out the exact nature of search_users (possibly Troels' lecture next week?)
 
 ## api/v1.0.0/Posts
-Our database contains post elements, that can be requested in serveral ways.
+Our database contains Post objekts, that can be requested in serveral ways.
+A Post have to subcatagories
+A Post objekt contains these attributes:
+
 
 ### api/v1.0.0/Posts/id
+Searching posts by their id's. 
+Returns JSON objects containing 
 ### api/v1.0.0/Posts/tag
 ### api/v1.0.0/Posts?search
+### api/v1.0.0/Posts?userid
 
 ## api/v1.0.0/Tags
 ### api/v1.0.0/Tags/id
