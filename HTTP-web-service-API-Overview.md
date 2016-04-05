@@ -33,7 +33,7 @@ A Post have to subcategories, both subcategories contains additional attributes.
 Searching posts by their id's. 
 Returns a JSON object with the id, that contains all attributes of the post.
 
-### api/v1.0.0/Posts/tag
+### api/v1.0.0/Posts?tag
 Searching posts by tag's. 
 Returns JSON objects with the tag, that contains all attributes of the post.
 
@@ -77,7 +77,28 @@ Searching posts by a search user id.
 Returns Post JSON objects that a search user has marked as their favorit.
 
 ## api/v1.0.0/Users
+Our database contains User objekts.
+The User objekt represents a StackOverflow user, that has and can create a Post and a Comment.
+
+A User objekt contains these attributes:
+- Id
+- DisplayName
+- CreationDate
+- Location
+- Age
+
 ### api/v1.0.0/Users/id
+Searching users by id. 
+Return a User JSON objects matching the id and contains the user attributes.
 
 ## api/v1.0.0/search_users
+Our database contains SearchUser objekts.
+The SearchUser objekt represents a user that searchs StackOverflow and can add annotations to a post.
+
+A SearchUser objekt contains these attributes:
+- Id
+- MacAdresse
+
 ### api/v1.0.0/search_users/id
+Searching search users by id. 
+Return a SearchUser JSON objects matching the id and contains the search user attributes.
