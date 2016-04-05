@@ -28,11 +28,9 @@ A Post have to subcategories, both subcategories contains additional attributes.
  - Id
  - AcceptedAnswerId
 
-
-
 ### api/v1.0.0/Posts/id
 Searching posts by their id's. 
-Returns JSON objects containing 
+Returns JSON objects containing all attributes 
 ### api/v1.0.0/Posts/tag
 ### api/v1.0.0/Posts?search
 ### api/v1.0.0/Posts?userid
