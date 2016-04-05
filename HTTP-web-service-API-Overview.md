@@ -56,7 +56,13 @@ A Tag objekt contains these attributes:
 - Tag
 
 ### api/v1.0.0/Tags/id
+Searching posts by tag id. 
+Returns Post JSON objects containing the tag id and other post attributes.
+
 ### api/v1.0.0/Tags?search
+Searching tags by a search string. 
+Returns Post JSON objects that contains the tags which matches the search string and other post attributes.
+//Need to be specified, when we have implemented our search.
 
 ## api/v1.0.0/Favorites
 ### api/v1.0.0/Favorites/search_user_id
