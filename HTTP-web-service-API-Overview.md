@@ -22,8 +22,11 @@ A Post objekt contains these attributes:
 
 A Post have to subcategories, both subcategories contains additional attributes.
 - Answers 
- - 
+ - Id
+ - ParentId
 - Questions
+ - Id
+ - AcceptedAnswerId
 
 
 
