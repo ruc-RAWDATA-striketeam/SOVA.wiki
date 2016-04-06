@@ -30,7 +30,8 @@ A Post have to subcategories, both subcategories contains additional attributes.
  - AcceptedAnswerId
 
 ### api/v1.0.0/Posts/id
-Searching posts by their id's. 
+Searching posts by their id's.
+ 
 Returns a JSON object with the id, that contains all attributes of the post.
 
 ### api/v1.0.0/Posts?tag
