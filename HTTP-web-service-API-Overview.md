@@ -36,16 +36,19 @@ Returns a JSON object with the id, that contains all attributes of the post.
 
 ### api/v1.0.0/Posts?tag
 Searching posts by tag's. 
+
 Returns JSON objects with the tag, that contains all attributes of the post.
 
 ### api/v1.0.0/Posts?search
 Searching posts by a search string. 
+
 Returns JSON objects with words from the search string in its body, that contains all attributes of the post.
 //Need to be specified, when we have implemented our search.
 
 ### api/v1.0.0/Posts?userid
 Searching posts by a userid.
 userid referes to the id of a stackoverflow user.
+
 Returns JSON objects that has been created by the userid, that contains all attributes of the post.
 
 ## api/v1.0.0/Tags
@@ -58,10 +61,12 @@ A Tag objekt contains these attributes:
 
 ### api/v1.0.0/Tags/id
 Searching posts by tag id. 
+
 Returns Post JSON objects containing the tag id and other post attributes.
 
 ### api/v1.0.0/Tags?search
 Searching tags by a search string. 
+
 Returns Post JSON objects that contains the tags which matches the search string and other post attributes.
 //Need to be specified, when we have implemented our search.
 
@@ -75,6 +80,7 @@ A Tag objekt contains these attributes:
 
 ### api/v1.0.0/Favorites/search_user_id
 Searching posts by a search user id. 
+
 Returns Post JSON objects that a search user has marked as their favorit.
 
 ## api/v1.0.0/Users
@@ -90,6 +96,7 @@ A User objekt contains these attributes:
 
 ### api/v1.0.0/Users/id
 Searching users by id. 
+
 Return a User JSON objects matching the id and contains the user attributes.
 
 ## api/v1.0.0/search_users
@@ -102,4 +109,5 @@ A SearchUser objekt contains these attributes:
 
 ### api/v1.0.0/search_users/id
 Searching search users by id. 
+
 Return a SearchUser JSON objects matching the id and contains the search user attributes.
