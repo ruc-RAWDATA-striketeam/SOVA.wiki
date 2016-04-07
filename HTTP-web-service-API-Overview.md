@@ -6,11 +6,7 @@ This page will contain an overview of our initial thoughts on the API structure 
 * Build Post class in C# containing all sub-classes and corresponding attributes.
 * Figure out the exact nature of search_users (possibly Troels' lecture next week?)
 
-Collections
-- [[Posts|internal-posts]]
-- [[Annotations|internal-annotations]]
 
-internal-posts
 ## api/v1.0.0/Posts
 Our web service contains Post objekts, that can be requested in serveral ways.
 The Post objekt represents a StackOverflow post.
