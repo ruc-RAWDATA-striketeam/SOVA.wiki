@@ -7,7 +7,7 @@ This page will contain an overview of our initial thoughts on the API structure 
 * Figure out the exact nature of search_users (possibly Troels' lecture next week?)
 
 ## api/v1.0.0/Posts
-Our database contains Post objekts, that can be requested in serveral ways.
+Our web service contains Post objekts, that can be requested in serveral ways.
 The Post objekt represents a StackOverflow post.
 
 A Post objekt contains these attributes:
@@ -15,8 +15,6 @@ A Post objekt contains these attributes:
 - CreationDate
 - Score
 - Body
-- CloseDate
-- Title
 - OwnerUserId
 - Favorites
 - TagPosts
@@ -27,6 +25,8 @@ A Post have to subcategories, both subcategories contains additional attributes.
  - ParentId
 - Questions
  - Id
+ - Title
+ - CloseDate
  - AcceptedAnswerId
 
 ### api/v1.0.0/Posts/id
@@ -69,8 +69,46 @@ question post id refers to the id of a question post stackoverflow.
 
 Returns Post JSON objects that answers the question post.
 
+### api/v1.0.0/Posts?postid
+Searching posts that is linked to the post id.
+linked posts is stackoverflow posts that is linked to fra the post id.
+
+Returns Post JSON objects is linked to fra the post id.
+
+## api/v1.0.0/Comments
+Our web service contains Comment objekts, that can be requested in serveral ways.
+The Comment objekt represents a StackOverflow comment to a post.
+
+A Comment objekt contains these attributes:
+- Id
+- Postid
+- Score
+- Body
+- CreationDate
+- UserId
+
+### api/v1.0.0/Comments/id
+Searching a comment by it's id.
+
+Return a Comment JSON object that matches the id.
+
+### api/v1.0.0/Comments?postid
+Searching comments by a post id.
+
+Returns Comment JSON objects that is attached to the post.
+
+### api/v1.0.0/Comments?userid
+Searching comments by a user id.
+
+Returns Comment JSON objects that the user id has created.
+
+### api/v1.0.0/Comments?searchstring
+Searching comments by a search string.
+
+Returns Comment JSON objects that contains a sequence of the words and symbols contained in the search string.
+
 ## api/v1.0.0/Tags
-Our database contains Tag objekts, that can be requested in serveral ways.
+Our web service contains Tag objekts, that can be requested in serveral ways.
 The Tag objekt represents a StackOverflow tag, that can be attached to a Post.
 
 A Tag objekt contains these attributes:
@@ -88,7 +126,7 @@ Searching tags by a search string.
 Returns Tag JSON objects that contains the string in its tag body.
 
 ## api/v1.0.0/Users
-Our database contains User objekts.
+Our web service contains User objekts.
 The User objekt represents a StackOverflow user, that has and can create a Post and a Comment.
 
 A User objekt contains these attributes:
@@ -103,8 +141,13 @@ Searching users by id.
 
 Return a User JSON objects matching the id and contains the user attributes.
 
+### api/v1.0.0/Users?searchstring
+Searching users by a search string. 
+
+Returns User JSON objects where the search string is contained in the user name.
+
 ## api/v1.0.0/search_users
-Our database contains SearchUser objekts.
+Our web service contains SearchUser objekts.
 The SearchUser objekt represents a user that searchs StackOverflow and can add annotations to a post.
 
 A SearchUser objekt contains these attributes:
@@ -112,7 +155,7 @@ A SearchUser objekt contains these attributes:
 - MacAdresse
 
 ### api/v1.0.0/search_users/id
-Searching search users by id. 
+Searching a search user by id. 
 
 Return a SearchUser JSON objects matching the id and contains the search user attributes.
 
@@ -120,3 +163,47 @@ Return a SearchUser JSON objects matching the id and contains the search user at
 Searching search users by post id. 
 
 Returns SearchUser JSON objects that have marked the post id as their favorit. 
+
+### api/v1.0.0/search_users?macadresse
+Searching search users by a macadresse. 
+
+Returns SearchUser JSON objects that matches the macadresse. 
+
+## api/v1.0.0/annotations
+Our web service contains annotation objekts.
+The Annotation objekt represents a annotation that a user serarching on StackOverflow made on a post or comment.
+
+A SearchUser objekt contains these attributes:
+- Id
+- Body
+- Postid
+- Commentid
+- Search_User_id
+
+### api/v1.0.0/annotations/id
+Searching a annotation by it's id. 
+
+Return a Annotation JSON object with the id. 
+
+### api/v1.0.0/annotations?searchstring
+Searching annotations by a searchstring. 
+
+Returns Annotation JSON objects containing the collention of words and symbols the searchstring consists of. 
+
+### api/v1.0.0/annotations?postid
+Searching annotations by a post id. 
+Post id is the id of the post that the annotation object is connected to.  
+
+Returns Annotation JSON objects where the post id attribute matches the searched post id. 
+
+### api/v1.0.0/annotations?commentid
+Searching annotations by a comment id. 
+Comment id is the id of the comment that the annotation object is connected to.  
+
+Returns Annotation JSON objects where the comment id attribute matches the searched post id. 
+
+### api/v1.0.0/annotations?searchuserid
+Searching annotations by a search user id. 
+search user id is the id of the search user that created the annotation object.  
+
+Returns Annotation JSON objects where the searchuserid attribute matches the searchuserid. 
