@@ -6,6 +6,11 @@ This page will contain an overview of our initial thoughts on the API structure 
 * Build Post class in C# containing all sub-classes and corresponding attributes.
 * Figure out the exact nature of search_users (possibly Troels' lecture next week?)
 
+Collections
+- [[Posts|internal-posts]]
+- [[Annotations|internal-annotations]]
+
+internal-posts
 ## api/v1.0.0/Posts
 Our web service contains Post objekts, that can be requested in serveral ways.
 The Post objekt represents a StackOverflow post.
@@ -169,6 +174,7 @@ Searching search users by a macadresse.
 
 Returns SearchUser JSON objects that matches the macadresse. 
 
+internal-annotations
 ## api/v1.0.0/annotations
 Our web service contains annotation objekts.
 The Annotation objekt represents a annotation that a user serarching on StackOverflow made on a post or comment.
