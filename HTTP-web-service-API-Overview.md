@@ -46,10 +46,28 @@ Returns JSON objects with words from the search string in its body, that contain
 //Need to be specified, when we have implemented our search.
 
 ### api/v1.0.0/Posts?userid
-Searching posts by a userid.
-userid referes to the id of a stackoverflow user.
+Searching posts by a user's id.
+user id refers to the id of a stackoverflow user.
 
 Returns JSON objects that has been created by the userid, that contains all attributes of the post.
+
+### api/v1.0.0/Posts?searchuserfavorits
+Searching posts by a search user's id.
+user id refers to the id of a user that searches for solutions on stackoverflow.
+
+Returns Post JSON objects that a search user, has marked as their favorites.
+
+### api/v1.0.0/Posts?searchuserannotation
+Searching posts by a search user's id.
+user id refers to the id of a user that searches for solutions on stackoverflow.
+
+Returns Post JSON objects that a search user, has added a annotation to.
+
+### api/v1.0.0/Posts?questionspost
+Searching posts by a question post id.
+question post id refers to the id of a question post stackoverflow.
+
+Returns Post JSON objects that answers the question post.
 
 ## api/v1.0.0/Tags
 Our database contains Tag objekts, that can be requested in serveral ways.
@@ -62,26 +80,12 @@ A Tag objekt contains these attributes:
 ### api/v1.0.0/Tags/id
 Searching posts by tag id. 
 
-Returns Post JSON objects containing the tag id and other post attributes.
+Returns a Tag JSON object containing all it's attributes.
 
-### api/v1.0.0/Tags?search
+### api/v1.0.0/Tags?searchtag
 Searching tags by a search string. 
 
-Returns Post JSON objects that contains the tags which matches the search string and other post attributes.
-//Need to be specified, when we have implemented our search.
-
-## api/v1.0.0/Favorites
-Our database contains a table that combines search_users and posts.
-The Favorites table represents the relation between users and their favorit posts.
-
-A Tag objekt contains these attributes:
-- SearchUserId
-- PostId
-
-### api/v1.0.0/Favorites/search_user_id
-Searching posts by a search user id. 
-
-Returns Post JSON objects that a search user has marked as their favorit.
+Returns Tag JSON objects that contains the string in its tag body.
 
 ## api/v1.0.0/Users
 Our database contains User objekts.
@@ -111,3 +115,8 @@ A SearchUser objekt contains these attributes:
 Searching search users by id. 
 
 Return a SearchUser JSON objects matching the id and contains the search user attributes.
+
+### api/v1.0.0/search_users?favoritpostid
+Searching search users by post id. 
+
+Returns SearchUser JSON objects that have marked the post id as their favorit. 
