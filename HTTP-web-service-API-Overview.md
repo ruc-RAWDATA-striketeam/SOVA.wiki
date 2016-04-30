@@ -6,77 +6,86 @@ This page will contain an overview of our initial thoughts on the API structure 
 * Build Post class in C# containing all sub-classes and corresponding attributes.
 * Figure out the exact nature of search_users (possibly Troels' lecture next week?)
 
+## Questions
+Our web service contains Questions objekts, that can be requested in serveral ways.
+The Question objekt represents a StackOverflow question.
 
-## api/v1.0.0/Posts
-Our web service contains Post objekts, that can be requested in serveral ways.
-The Post objekt represents a StackOverflow post.
+A Question objekt contains these attributes:
+- Url
+- CreationDate
+- Score
+- Title
+- Body
+- UserUri
+- ClosedDate
+- AcceptedAnswerId
+- TagsUri
+- CommentsUri
+- LinkedPostsUri
+- AnswersUri
 
-A Post objekt contains these attributes:
-- Id
+### api/v1.0.0/Questions
+
+Returns all Questions as JSON objects with paging, 10 pr. page as default.
+
+### api/v1.0.0/Questions/{questionId}
+
+Return a Question JSON object that matches the id.
+
+### api/v1.0.0/Questions/{questionId}/Answers
+
+Return a list of all Answer JSON objects that matches the question Id.
+
+### api/v1.0.0/Questions/{questionId}/Answers/{answerId}/Comments
+
+Return a list of all Comment JSON objects that matches the Question Id and Answer Id.
+
+### api/v1.0.0/Questions/{questionId}/Answers/{answerId}/{searchUserId}/Annotations
+
+Return a list of all Annotation JSON objects that is matching the Question Id, the Answer Id and the SearchUser Id.
+
+### api/v1.0.0/Questions/{questionId}/Comments
+
+Return a list of all Comment JSON objects that matches the question Id.
+
+### api/v1.0.0/Questions/{questionId}/Linkedposts
+
+Return a list of all Answer and Question JSON objects that is linked to in the Question matching the question Id.
+
+### api/v1.0.0/Questions/{questionId}/Tags
+
+Return a list of all Tag JSON objects that is matching the question Id.
+
+### api/v1.0.0/Questions/{questionId}/{searchUserId}/Annotations
+
+Return a list of all Annotation JSON objects that is matching the Question Id and the SearchUser Id.
+
+
+## Answers
+Our web service contains Answers objekts, that can be requested in serveral ways.
+The Answer objekt represents a StackOverflow Answer to a Question.
+
+A Answer objekt contains these attributes:
+- Url
 - CreationDate
 - Score
 - Body
-- OwnerUserId
-- Favorites
-- TagPosts
+- UserUri
+- QuestionUri
+- TagsUri
+- CommentsUri
+- LinkedPostsUri
 
-A Post have to subcategories, both subcategories contains additional attributes.
-- Answers 
- - Id
- - ParentId
-- Questions
- - Id
- - Title
- - CloseDate
- - AcceptedAnswerId
+### api/v1.0.0/Answers
 
-### api/v1.0.0/Posts/id
-Searching posts by their id's.
- 
-Returns a JSON object with the id, that contains all attributes of the post.
+Returns all Answers as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Posts?tag
-Searching posts by tag's. 
+### api/v1.0.0/Answers/{answerId}
 
-Returns JSON objects with the tag, that contains all attributes of the post.
+Return a Answer JSON object that matches the id.
 
-### api/v1.0.0/Posts?search
-Searching posts by a search string. 
 
-Returns JSON objects with words from the search string in its body, that contains all attributes of the post.
-//Need to be specified, when we have implemented our search.
-
-### api/v1.0.0/Posts?userid
-Searching posts by a user's id.
-user id refers to the id of a stackoverflow user.
-
-Returns JSON objects that has been created by the userid, that contains all attributes of the post.
-
-### api/v1.0.0/Posts?searchuserfavorits
-Searching posts by a search user's id.
-user id refers to the id of a user that searches for solutions on stackoverflow.
-
-Returns Post JSON objects that a search user, has marked as their favorites.
-
-### api/v1.0.0/Posts?searchuserannotation
-Searching posts by a search user's id.
-user id refers to the id of a user that searches for solutions on stackoverflow.
-
-Returns Post JSON objects that a search user, has added a annotation to.
-
-### api/v1.0.0/Posts?questionspost
-Searching posts by a question post id.
-question post id refers to the id of a question post stackoverflow.
-
-Returns Post JSON objects that answers the question post.
-
-### api/v1.0.0/Posts?postid
-Searching posts that is linked to the post id.
-linked posts is stackoverflow posts that is linked to fra the post id.
-
-Returns Post JSON objects is linked to fra the post id.
-
-## api/v1.0.0/Comments
+## Comments
 Our web service contains Comment objekts, that can be requested in serveral ways.
 The Comment objekt represents a StackOverflow comment to a post.
 
@@ -88,43 +97,40 @@ A Comment objekt contains these attributes:
 - CreationDate
 - UserId
 
-### api/v1.0.0/Comments/id
+### api/v1.0.0/Comments
+
+Returns all Comments as JSON objects with paging, 10 pr. page as default.
+
+### api/v1.0.0/Comments/{id}
 Searching a comment by it's id.
 
 Return a Comment JSON object that matches the id.
 
-### api/v1.0.0/Comments?postid
-Searching comments by a post id.
+### api/v1.0.0/Comments/{commentId}/{searchUserId}/Annotations
 
-Returns Comment JSON objects that is attached to the post.
+Return a list of all Annotation JSON objects that is matching the Question Id and the SearchUser Id.
 
-### api/v1.0.0/Comments?userid
-Searching comments by a user id.
 
-Returns Comment JSON objects that the user id has created.
-
-### api/v1.0.0/Comments?searchstring
-Searching comments by a search string.
-
-Returns Comment JSON objects that contains a sequence of the words and symbols contained in the search string.
-
-## api/v1.0.0/Tags
+## Tags
 Our web service contains Tag objekts, that can be requested in serveral ways.
 The Tag objekt represents a StackOverflow tag, that can be attached to a Post.
 
 A Tag objekt contains these attributes:
 - Id
 - Tag
+- QuestionsUri
 
-### api/v1.0.0/Tags/id
-Searching posts by tag id. 
+### api/v1.0.0/Tags
+Returns all Comments as JSON objects with paging, 10 pr. page as default.
+
+### api/v1.0.0/Tags/{tagId}
+Searching tags by id. 
 
 Returns a Tag JSON object containing all it's attributes.
 
-### api/v1.0.0/Tags?searchtag
-Searching tags by a search string. 
+### api/v1.0.0/Tags/{tagId}/Questions 
+Returns all Questions with the Tag as JSON objects with paging.
 
-Returns Tag JSON objects that contains the string in its tag body.
 
 ## api/v1.0.0/Users
 Our web service contains User objekts.
