@@ -24,32 +24,25 @@ A Question objekt contains these attributes:
 - LinkedPostsUri
 - AnswersUri
 
-### api/v1.0.0/Questions
-
+### api/v1.0.0/Questions - DONE - TESTED
 Returns all Questions as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Questions/{questionId}
-
+### api/v1.0.0/Questions/{questionId} - DONE - TESTED
 Return a Question JSON object that matches the id.
 
-### api/v1.0.0/Questions/{questionId}/Answers
-
+### api/v1.0.0/Questions/{questionId}/Answers - DONE - TESTED
 Return a list of all Answer JSON objects that matches the question Id.
 
-### api/v1.0.0/Questions/{questionId}/Comments
-
+### api/v1.0.0/Questions/{questionId}/Comments - DONE - TESTED
 Return a list of all Comment JSON objects that matches the question Id.
 
-### api/v1.0.0/Questions/{questionId}/Linkedposts
-
+### api/v1.0.0/Questions/{questionId}/Linkedposts - DONE - TESTED
 Return a list of all Answer and Question JSON objects that is linked to in the Question matching the question Id.
 
-### api/v1.0.0/Questions/{questionId}/Tags
-
+### api/v1.0.0/Questions/{questionId}/Tags - DONE - TESTED
 Return a list of all Tag JSON objects that is matching the question Id.
 
-### api/v1.0.0/Questions/{questionId}/{searchUserId}/Annotations
-
+### api/v1.0.0/Questions/{questionId}/SearchUserId/{searchUserId}/Annotations - DONE - TESTED
 Return a list of all Annotation JSON objects that is matching the Question Id and the SearchUser Id.
 
 
@@ -68,20 +61,16 @@ A Answer objekt contains these attributes:
 - CommentsUri
 - LinkedPostsUri
 
-### api/v1.0.0/Answers - DONE
-
+### api/v1.0.0/Answers - DONE - TESTED
 Returns all Answers as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Answers/{answerId} - DONE
-
+### api/v1.0.0/Answers/{answerId} - DONE - TESTED
 Return a Answer JSON object that matches the id.
 
-### api/v1.0.0/Answers/{answerId}/Comments - DONE
-
+### api/v1.0.0/Answers/{answerId}/Comments - DONE - TESTED
 Return a list of all Comment JSON objects that matches the Answer Id.
 
-### api/v1.0.0/Answers/{answerId}/SearchUserId/{searchUserId}/Annotations
-
+### api/v1.0.0/Answers/{answerId}/SearchUserId/{searchUserId}/Annotations - DONE - TESTED
 Return a list of all Annotation JSON objects that is matching the Answer Id and the SearchUser Id.
 
 
@@ -97,17 +86,13 @@ A Comment objekt contains these attributes:
 - CreationDate
 - UserId
 
-### api/v1.0.0/Comments
-
+### api/v1.0.0/Comments - DONE - TESTED
 Returns all Comments as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Comments/{id}
-Searching a comment by it's id.
-
+### api/v1.0.0/Comments/{id} - DONE - TESTED
 Return a Comment JSON object that matches the id.
 
-### api/v1.0.0/Comments/{commentId}/{searchUserId}/Annotations
-
+### api/v1.0.0/Comments/{commentId}/SearchUsers/{searchUserId}/Annotations - DONE - TESTED
 Return a list of all Annotation JSON objects that is matching the Question Id and the SearchUser Id.
 
 
@@ -120,16 +105,14 @@ A Tag objekt contains these attributes:
 - Tag
 - QuestionsUri
 
-### api/v1.0.0/Tags
+### api/v1.0.0/Tags - DONE - TESTED
 Returns all Comments as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Tags/{tagId}
-Searching tags by id. 
+### api/v1.0.0/Tags/{tagId} - DONE - TESTED
+Returns a Tag JSON object that matches the Tag Id.
 
-Returns a Tag JSON object containing all it's attributes.
-
-### api/v1.0.0/Tags/{tagId}/Questions 
-Returns all Questions with the Tag as JSON objects with paging.
+### api/v1.0.0/Tags/{tagId}/Questions - DONE - TESTED
+Returns all Questions with the Tag as JSON objects with paging, 10 pr. page as default.
 
 
 ## Users
@@ -143,15 +126,12 @@ A User objekt contains these attributes:
 - Location
 - Age
 
-### api/v1.0.0/Users
-Searching users by id. 
+### api/v1.0.0/Users - DONE - TESTED
+Return all User JSON objects matching.
 
-Return a User JSON objects matching the id and contains the user attributes.
+### api/v1.0.0/Users/{userId} - DONE - TESTED
+Returns User JSON objects with the user Id.
 
-### api/v1.0.0/Users?searchstring
-Searching users by a search string. 
-
-Returns User JSON objects where the search string is contained in the user name.
 
 ## Search Users
 Our web service contains SearchUser objekts.
@@ -161,13 +141,13 @@ A SearchUser objekt contains these attributes:
 - Id
 - MacAdresse
 
-### api/v1.0.0/searchUsers - DONE
+### api/v1.0.0/searchUsers - DONE - TESTED
 Returns all Search User as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/searchUsers/{searchUserId} - DONE
+### api/v1.0.0/searchUsers/{searchUserId} - DONE - TESTED
 Return a Search User JSON object that matches the search user Id.
 
-### api/v1.0.0/searchUsers/{searchUserId}/Annotations - DONE
+### api/v1.0.0/searchUsers/{searchUserId}/Annotations - DONE - TESTED
 Return all Annotation JSON objects that matches the search user Id.
 
 
@@ -185,8 +165,8 @@ A Annotation objekt contains these attributes:
 - CommentsUri
 - SearchUserUri
 
-## api/v1.0.0/annotations - DONE
+## api/v1.0.0/annotations - DONE - VIRKER IKKE, VED IKKE
 Returns all Annotaitons as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/annotations/{annotationId} - DONE
+### api/v1.0.0/annotations/{annotationId} - DONE - TESTED
 Return a Annotation JSON object that matches the Annotation Id.
