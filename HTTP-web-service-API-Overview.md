@@ -36,14 +36,6 @@ Return a Question JSON object that matches the id.
 
 Return a list of all Answer JSON objects that matches the question Id.
 
-### api/v1.0.0/Questions/{questionId}/Answers/{answerId}/Comments
-
-Return a list of all Comment JSON objects that matches the Question Id and Answer Id.
-
-### api/v1.0.0/Questions/{questionId}/Answers/{answerId}/{searchUserId}/Annotations
-
-Return a list of all Annotation JSON objects that is matching the Question Id, the Answer Id and the SearchUser Id.
-
 ### api/v1.0.0/Questions/{questionId}/Comments
 
 Return a list of all Comment JSON objects that matches the question Id.
@@ -76,13 +68,21 @@ A Answer objekt contains these attributes:
 - CommentsUri
 - LinkedPostsUri
 
-### api/v1.0.0/Answers
+### api/v1.0.0/Answers - DONE
 
 Returns all Answers as JSON objects with paging, 10 pr. page as default.
 
-### api/v1.0.0/Answers/{answerId}
+### api/v1.0.0/Answers/{answerId} - DONE
 
 Return a Answer JSON object that matches the id.
+
+### api/v1.0.0/Answers/{answerId}/Comments - DONE
+
+Return a list of all Comment JSON objects that matches the Answer Id.
+
+### api/v1.0.0/Answers/{answerId}/SearchUserId/{searchUserId}/Annotations
+
+Return a list of all Annotation JSON objects that is matching the Answer Id and the SearchUser Id.
 
 
 ## Comments
@@ -132,7 +132,7 @@ Returns a Tag JSON object containing all it's attributes.
 Returns all Questions with the Tag as JSON objects with paging.
 
 
-## api/v1.0.0/Users
+## Users
 Our web service contains User objekts.
 The User objekt represents a StackOverflow user, that has and can create a Post and a Comment.
 
@@ -143,7 +143,7 @@ A User objekt contains these attributes:
 - Location
 - Age
 
-### api/v1.0.0/Users/id
+### api/v1.0.0/Users
 Searching users by id. 
 
 Return a User JSON objects matching the id and contains the user attributes.
@@ -153,7 +153,7 @@ Searching users by a search string.
 
 Returns User JSON objects where the search string is contained in the user name.
 
-## api/v1.0.0/search_users
+## Search Users
 Our web service contains SearchUser objekts.
 The SearchUser objekt represents a user that searchs StackOverflow and can add annotations to a post.
 
@@ -161,57 +161,32 @@ A SearchUser objekt contains these attributes:
 - Id
 - MacAdresse
 
-### api/v1.0.0/search_users/id
-Searching a search user by id. 
+### api/v1.0.0/searchUsers - DONE
+Returns all Search User as JSON objects with paging, 10 pr. page as default.
 
-Return a SearchUser JSON objects matching the id and contains the search user attributes.
+### api/v1.0.0/searchUsers/{searchUserId} - DONE
+Return a Search User JSON object that matches the search user Id.
 
-### api/v1.0.0/search_users?favoritpostid
-Searching search users by post id. 
+### api/v1.0.0/searchUsers/{searchUserId}/Annotations - DONE
+Return all Annotation JSON objects that matches the search user Id.
 
-Returns SearchUser JSON objects that have marked the post id as their favorit. 
 
-### api/v1.0.0/search_users?macadresse
-Searching search users by a macadresse. 
+## Annotations
+Our web service contains Annotation objekts, that can be requested in serveral ways.
+The Annotation objekt represents a annotation to a StackOverflow question, answer or comment.
 
-Returns SearchUser JSON objects that matches the macadresse. 
-
-internal-annotations
-## api/v1.0.0/annotations
-Our web service contains annotation objekts.
-The Annotation objekt represents a annotation that a user serarching on StackOverflow made on a post or comment.
-
-A SearchUser objekt contains these attributes:
-- Id
+A Annotation objekt contains these attributes:
+- Url
 - Body
-- Postid
-- Commentid
-- Search_User_id
+- MarkingStart
+- MarkingEnd
+- QuestionUri
+- AnswerUri
+- CommentsUri
+- SearchUserUri
 
-### api/v1.0.0/annotations/id
-Searching a annotation by it's id. 
+## api/v1.0.0/annotations - DONE
+Returns all Annotaitons as JSON objects with paging, 10 pr. page as default.
 
-Return a Annotation JSON object with the id. 
-
-### api/v1.0.0/annotations?searchstring
-Searching annotations by a searchstring. 
-
-Returns Annotation JSON objects containing the collention of words and symbols the searchstring consists of. 
-
-### api/v1.0.0/annotations?postid
-Searching annotations by a post id. 
-Post id is the id of the post that the annotation object is connected to.  
-
-Returns Annotation JSON objects where the post id attribute matches the searched post id. 
-
-### api/v1.0.0/annotations?commentid
-Searching annotations by a comment id. 
-Comment id is the id of the comment that the annotation object is connected to.  
-
-Returns Annotation JSON objects where the comment id attribute matches the searched post id. 
-
-### api/v1.0.0/annotations?searchuserid
-Searching annotations by a search user id. 
-search user id is the id of the search user that created the annotation object.  
-
-Returns Annotation JSON objects where the searchuserid attribute matches the searchuserid. 
+### api/v1.0.0/annotations/{annotationId} - DONE
+Return a Annotation JSON object that matches the Annotation Id.
